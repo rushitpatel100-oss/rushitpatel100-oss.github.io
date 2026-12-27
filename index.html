@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rushit Patel</title>
+<meta name="description" content="Rushit Patel is an AI QA engineer. See six projects, including VeriCore, which finds what chatbots make up.">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a302c'/%3E%3Cpath d='M8 17l6 6 11-13' fill='none' stroke='%23ffd54a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Atkinson;src:url(atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f1d);--ink:light-dark(#10231f,#eef6f3);--soft:light-dark(#4c605b,#a9c0b9);--sun:light-dark(#ffd54a,#123f3a);--deep:light-dark(#0a302c,#061513);--line:light-dark(#d3ddd9,#2b4742);--link:light-dark(#0b5d56,#8fe0cd);--tint:light-dark(#fff4c9,#143430);--bar:light-dark(#0b5d56,#4fc3ad);--dim:light-dark(#b9c7c3,#4a655f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Atkinson,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,76px);font-weight:800}
+h2{font-size:clamp(34px,4.6vw,50px);font-weight:800}
+h3{font-size:26px;font-weight:700}
+p{margin:0;max-width:66ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+img,video{display:block;width:100%;height:auto;border-radius:14px;background:var(--deep)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:14px}
+nav b{font:800 22px Gabarito,sans-serif;margin-right:auto}
+nav a{color:inherit;padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+#top{background:var(--sun);padding-top:0;padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero>div{padding-block:48px 72px}
+.lead{font-size:clamp(20px,2.1vw,25px);line-height:1.4;margin:20px 0 28px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid currentColor;color:var(--ink)}
+.go a.main{background:light-dark(#0a302c,#ffd54a);border-color:light-dark(#0a302c,#ffd54a);color:light-dark(#fff,#0a302c)}
+.go a:hover{text-decoration:underline}
+.hero svg{width:100%;height:auto;align-self:end;display:block}
+.deep{background:var(--deep);color:#eef6f3;--ink:#eef6f3;--soft:#a9c8bf;--link:#ffd54a;--line:#2b4f49}
+.deep .go a.main{background:#ffd54a;border-color:#ffd54a;color:#0a302c}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:32px}
+.top p{font-size:20px;line-height:1.45}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin:36px 0 28px}
+.facts h3{font-size:21px;margin-bottom:8px}.facts p{color:var(--soft)}
+.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}
+.side.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.side p+p,.side p+.go,.side h2+p{margin-top:18px}
+.side figure,.more figure{margin:0}figcaption{font-size:14.5px;color:var(--soft);margin-top:10px}
+.side img{border:1px solid var(--line)}
+.tech{color:var(--soft);font-size:15.5px}
+.tint{background:var(--tint)}
+.rise{margin:26px 0 8px;display:grid;gap:14px}
+.rise div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 14px;align-items:center;font-size:15.5px}
+.rise span{display:block}
+.rise i{display:flex;align-items:center;height:26px;border-radius:6px;background:var(--bar);color:light-dark(#fff,#06231f);font-style:normal;font-weight:700;font-size:14px;padding-left:10px;white-space:nowrap}
+.rise i.a{background:var(--dim);color:var(--ink)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:40px}
+.more article{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:14px}
+.pic{height:270px;border-radius:14px;overflow:hidden;background:var(--tint);border:1px solid var(--line)}
+.pic img{height:100%;object-fit:cover;object-position:top left;border-radius:0}
+.mem{padding:24px;display:grid;gap:12px;align-content:center;font-size:16px}
+.mem p{background:var(--bg);border-radius:10px;padding:10px 14px}.mem s{color:var(--soft)}.mem small{display:block;font-size:13.5px;color:var(--soft)}
+.tri{padding:20px 22px;display:grid;align-content:center;gap:8px;font-size:14.5px}
+.tri .rise{margin:0;gap:4px}.tri .rise div{grid-template-columns:7.6em minmax(0,1fr)}.tri .rise i{height:20px;font-size:13px}.tri b{margin-top:4px}
+.jobs{display:grid;gap:36px;margin-top:36px}
+.jobs article{display:grid;grid-template-columns:13em minmax(0,1fr);gap:6px 40px;border-top:3px solid var(--ink);padding-top:18px}
+.jobs time,.jobs .when{font-weight:700}
+.jobs ul{margin:12px 0 0;padding-left:1.1em;max-width:70ch}.jobs li{margin-bottom:6px}
+.skill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px;margin-top:36px}
+.skill h3{font-size:21px;margin-bottom:10px}
+footer .go{margin-top:28px}
+@media(max-width:860px){.hero,.top,.side,.side.flip{grid-template-columns:minmax(0,1fr)}.hero>div{padding-block:36px 0}.hero svg{max-width:540px;margin:auto}.facts,.more,.skill{grid-template-columns:minmax(0,1fr)}.more article{grid-template-rows:none;grid-row:auto}.side.flip figure{order:2}.jobs article{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:560px) and (max-width:860px){.skill{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){nav b{width:100%}.rise div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top" class="band">
+<nav class="in" aria-label="Main"><b>Rushit Patel</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="in hero">
+<div>
+<h1>I test AI before people rely on it</h1>
+<p class="lead">I'm Rushit Patel, an AI QA engineer. I test chatbots, AI agents and the software around them, and I build the tools to do it.</p>
+<div class="go"><a class="main" href="#projects">See my projects</a><a href="https://www.linkedin.com/in/rushitmpatel">LinkedIn</a><a href="https://github.com/rushitpatel100-oss">GitHub</a></div>
+</div>
+<svg viewBox="0 0 640 560" role="img" aria-label="A robot says that refunds take 14 days. Its nose has grown, because the facts say 5 days.">
+<defs><clipPath id="b"><path d="M150 210h220a80 80 0 0 1 80 80v150a80 80 0 0 1-80 80H190l-74 60v-68a80 80 0 0 1-46-72V290a80 80 0 0 1 80-80Z"/></clipPath><linearGradient id="g" y2="1"><stop stop-color="#e4fbf2"/><stop offset="1" stop-color="#a9e2d0"/></linearGradient></defs>
+<g><path d="M330 34h262a28 28 0 0 1 28 28v82a28 28 0 0 1-28 28H410l-46 40 6-40h-40a28 28 0 0 1-28-28V62a28 28 0 0 1 28-28Z" fill="#fff"/>
+<text x="330" y="86" font-family="Atkinson,sans-serif" font-size="27" font-weight="600" fill="#10231f">Refunds take</text>
+<path d="M326 104h152v38H326z" fill="#ffb8aa"/><text x="332" y="132" font-family="Atkinson,sans-serif" font-size="27" font-weight="700" fill="#10231f">14 days</text>
+<path d="M326 148q6 -7 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#ab2418" stroke-width="3"/></g>
+<path d="M262 212v-54" stroke="#0a4b45" stroke-width="16" stroke-linecap="round"/><circle cx="262" cy="142" r="24" fill="#ff8069"/><path d="M246 136a18 18 0 0 1 18-12" stroke="#ffd0c5" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g clip-path="url(#b)"><path d="M0 200h640v400H0z" fill="#0f766c"/><path d="M340 200h200v400H190q200-60 190-240Q376 250 340 200Z" fill="#0a5a53"/></g>
+<rect x="104" y="252" width="312" height="196" rx="66" fill="url(#g)"/>
+<circle cx="184" cy="328" r="36" fill="#fff"/><circle cx="318" cy="328" r="36" fill="#fff"/><circle cx="198" cy="330" r="20" fill="#0a302c"/><circle cx="332" cy="330" r="20" fill="#0a302c"/><circle cx="205" cy="322" r="6" fill="#fff"/><circle cx="339" cy="322" r="6" fill="#fff"/>
+<path d="M208 418q32-18 64 0" fill="none" stroke="#0a302c" stroke-width="11" stroke-linecap="round"/>
+<rect x="236" y="354" width="372" height="40" rx="20" fill="#ff8069" stroke="#0a302c" stroke-width="6"/><path d="M262 366h320" stroke="#ffc0b2" stroke-width="7" stroke-linecap="round"/>
+<g transform="rotate(5 530 474)"><rect x="440" y="432" width="180" height="92" rx="14" fill="#0a302c"/><text x="462" y="468" font-family="Atkinson,sans-serif" font-size="21" fill="#c4efe1">The facts say</text><text x="462" y="503" font-family="Gabarito,sans-serif" font-size="32" font-weight="800" fill="#ffd54a">5 days</text></g>
+</svg>
+</div>
+</header>
+<main>
+<section id="projects" class="band deep"><div class="in">
+<div class="top"><h2>VeriCore finds what a chatbot makes up</h2><p>It asks a chatbot your questions and checks every sentence of the answers against facts you trust. Think of it as a lie detector for chatbots.</p></div>
+<video controls playsinline loading="lazy" preload="none" width="1600" height="900" poster="vericore.jpg" aria-label="VeriCore demo video with captions, just under two minutes"><source src="vericore-demo.mp4" type="video/mp4"></video>
+<div class="facts">
+<div><h3>The problem</h3><p>Chatbots sound sure even when they're wrong, and a fix for one answer can quietly break another.</p></div>
+<div><h3>What I built</h3><p>A web app that tests whole conversations, repeats questions to catch occasional mistakes, compares versions and makes reports. The AI that checks the answers is built in.</p></div>
+<div><h3>How it's tested</h3><p>Every change runs more than 380 API tests, 45 browser tests in three browsers and a load test.</p></div>
+</div>
+<p class="tech">Python, FastAPI, PostgreSQL, Next.js, TypeScript, Docker, Playwright, GitHub Actions. The code is private. I'm happy to walk through it in an interview.</p>
+</div></section>
+
+<section class="band"><div class="in side">
+<div><h2>AgentQA checks what an AI agent really did</h2>
+<p>An agent can say “refund done” when nothing happened. AgentQA ignores what the agent claims and looks at the database and the record of its actions instead.</p>
+<p>It attacks a sample refund agent with misuse, broken tools and planted bugs. In the recorded baseline it passed 31 safety scenarios and recovered from 11 faults, and the tests caught all 17 planted bugs.</p>
+<p class="tech">Python, FastAPI, SQLite, GitHub Actions, Ollama. All test data is synthetic.</p>
+<div class="go"><a class="main" href="https://github.com/rushitpatel100-oss/AgentQA">AgentQA on GitHub</a></div></div>
+<figure><img src="agentqa.jpg" width="1600" height="666" loading="lazy" alt="AgentQA dashboard: the release is blocked until its evidence is checked again, with four recorded results that passed"><figcaption>The code has changed since the last full check, so AgentQA blocks the release.</figcaption></figure>
+</div></section>
+
+<section class="band tint"><div class="in side flip">
+<figure><img src="caseforge.jpg" width="1400" height="855" loading="lazy" alt="CaseForge report: 100% branch coverage, 100% mutation score, 10 test cases and 1 bug found"></figure>
+<div><h2>CaseForge writes tests, then proves they work</h2>
+<p>It's an AI agent that writes Python tests. Before it accepts them, it plants small bugs in the code to see whether the tests notice.</p>
+<div class="rise" role="img" aria-label="Planted bugs caught: first version 56.5 percent, final version 100 percent"><div><span>First version</span><i class="a" style="width:56.5%">56.5% of bugs caught</i></div><div><span>Final version</span><i style="width:100%">100% of bugs caught</i></div></div>
+<p class="tech">Figures from the built-in demo, where the AI's replies are scripted and the test runs are real. Python, pytest, Claude API, Ollama, Docker.</p>
+<div class="go"><a class="main" href="https://github.com/rushitpatel100-oss/caseforge">CaseForge on GitHub</a></div></div>
+</div></section>
+
+<section class="band"><div class="in"><h2>More projects</h2>
+<div class="more">
+<article><div class="pic"><img src="firstweek.jpg" width="1200" height="1853" loading="lazy" alt="FirstWeek demo: a practice week as a GenAI engineer, with code to fix"></div><h3>FirstWeek</h3><p>Try a new AI job for five days. You get tickets, colleagues and real Python code to fix, and the tests run in your browser.</p><p><a href="https://rushitpatel100-oss.github.io/FirstWeek/">Live demo</a> &nbsp; <a href="firstweek-demo.mp4">45-second video</a> &nbsp; <a href="https://github.com/rushitpatel100-oss/FirstWeek">Code</a></p></article>
+<article><div class="pic mem"><p><s>The party is in the Maple Room</s><small>Old, kept in the history</small></p><p>The party is in the Cedar Room<small>Current</small></p><p>Bring the projector<small>Not affected</small></p></div><h3>MemoryLab</h3><p>An AI memory that runs on your own computer. It suggests what has changed, and a person decides. The write-up includes the experiments that failed.</p><p><a href="https://github.com/rushitpatel100-oss/MemoryLab">Code and experiments</a></p></article>
+<article><div class="pic tri"><b>Which team gets the ticket?</b><div class="rise"><div><span>Simple model</span><i style="width:64.9%">0.65</i></div><div><span>DistilBERT</span><i class="a" style="width:55%">0.55</i></div></div><b>What type of ticket is it?</b><div class="rise"><div><span>Simple model</span><i class="a" style="width:87.9%">0.88</i></div><div><span>DistilBERT</span><i style="width:90.4%">0.90</i></div></div><small>Macro F1 score on 2,375 test tickets</small></div><h3>Ticket Triage AI</h3><p>Reads a support ticket and picks the team, priority and type. I compared it with simpler models, and the simpler one won two of three tasks.</p><p><a href="https://github.com/rushitpatel100-oss/ticket-triage-ai">Code and results</a></p></article>
+</div></div></section>
+
+<section id="experience" class="band tint"><div class="in"><h2>Experience</h2>
+<div class="jobs">
+<article><div class="when">Mar 2024 to Oct 2026</div><div><h3>AI QA Engineer, Sigma AI</h3><p class="tech">Remote, UK. Joined as a transcriber and moved into QA in July 2024.</p><ul><li>Built Python and pytest suites that score AI answers against trusted examples and clear rules</li><li>Automated browser regression tests with Selenium and Playwright</li><li>Added quality gates to GitHub Actions, so failing changes were stopped</li><li>Tested AI assistants and agents with misleading and hostile input</li></ul></div></article>
+<article><div class="when">May 2023 to Mar 2024</div><div><h3>Event Coordinator, Soho House</h3><p>London. Ran event workflows and group reservations, and coordinated between teams.</p></div></article>
+<article><div class="when">Education</div><div><h3>MSc Manufacturing Management</h3><p>University of Hertfordshire, 2021 to 2022, Commendation</p><h3 style="margin-top:18px">BEng Mechanical Engineering</h3><p>Gujarat Technological University, 2015 to 2019, First Class</p></div></article>
+</div></div></section>
+
+<section id="skills" class="band"><div class="in"><h2>Skills</h2>
+<div class="skill">
+<div><h3>AI testing</h3><p>LLM and RAG evaluation, prompt testing, hostile input tests, DeepEval, Ragas, Promptfoo</p></div>
+<div><h3>Test automation</h3><p>Playwright, Selenium, pytest, API testing, REST, GraphQL</p></div>
+<div><h3>Code and delivery</h3><p>Python, JavaScript, SQL, Docker, Git, GitHub Actions, AWS Lambda and SQS</p></div>
+<div><h3>Certificates</h3><p>Google Data Analytics Professional, Agentic AI Certified Foundations Associate, Lean Six Sigma Yellow Belt</p></div>
+</div></div></section>
+</main>
+<footer id="contact" class="band deep"><div class="in"><h2>Let's talk about testing your AI</h2><p style="margin-top:18px;font-size:20px">I'm based in India and looking for QA, test automation and AI testing roles. LinkedIn is the quickest way to reach me.</p><div class="go"><a class="main" href="https://www.linkedin.com/in/rushitmpatel">Message me on LinkedIn</a><a href="https://github.com/rushitpatel100-oss">GitHub</a></div></div></footer>
+</body></html>
