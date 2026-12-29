@@ -1,0 +1,14 @@
+<svg viewBox="0 0 640 560" role="img" aria-label="A robot says that refunds take 14 days. Its nose has grown, because the facts say 5 days.">
+<defs><clipPath id="b"><path d="M150 210h220a80 80 0 0 1 80 80v150a80 80 0 0 1-80 80H190l-74 60v-68a80 80 0 0 1-46-72V290a80 80 0 0 1 80-80Z"/></clipPath><linearGradient id="g" y2="1"><stop stop-color="#e4fbf2"/><stop offset="1" stop-color="#a9e2d0"/></linearGradient></defs>
+<g><path d="M330 34h262a28 28 0 0 1 28 28v82a28 28 0 0 1-28 28H410l-46 40 6-40h-40a28 28 0 0 1-28-28V62a28 28 0 0 1 28-28Z" fill="#fff"/>
+<text x="330" y="86" font-family="Atkinson,sans-serif" font-size="27" font-weight="600" fill="#10231f">Refunds take</text>
+<path d="M326 104h152v38H326z" fill="#ffb8aa"/><text x="332" y="132" font-family="Atkinson,sans-serif" font-size="27" font-weight="700" fill="#10231f">14 days</text>
+<path d="M326 148q6 -7 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#ab2418" stroke-width="3"/></g>
+<path d="M262 212v-54" stroke="#0a4b45" stroke-width="16" stroke-linecap="round"/><circle cx="262" cy="142" r="24" fill="#ff8069"/><path d="M246 136a18 18 0 0 1 18-12" stroke="#ffd0c5" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g clip-path="url(#b)"><path d="M0 200h640v400H0z" fill="#0f766c"/><path d="M340 200h200v400H190q200-60 190-240Q376 250 340 200Z" fill="#0a5a53"/></g>
+<rect x="104" y="252" width="312" height="196" rx="66" fill="url(#g)"/>
+<circle cx="184" cy="328" r="36" fill="#fff"/><circle cx="318" cy="328" r="36" fill="#fff"/><circle cx="198" cy="330" r="20" fill="#0a302c"/><circle cx="332" cy="330" r="20" fill="#0a302c"/><circle cx="205" cy="322" r="6" fill="#fff"/><circle cx="339" cy="322" r="6" fill="#fff"/>
+<path d="M208 418q32-18 64 0" fill="none" stroke="#0a302c" stroke-width="11" stroke-linecap="round"/>
+<rect x="236" y="354" width="372" height="40" rx="20" fill="#ff8069" stroke="#0a302c" stroke-width="6"/><path d="M262 366h320" stroke="#ffc0b2" stroke-width="7" stroke-linecap="round"/>
+<g transform="rotate(5 530 474)"><rect x="440" y="432" width="180" height="92" rx="14" fill="#0a302c"/><text x="462" y="468" font-family="Atkinson,sans-serif" font-size="21" fill="#c4efe1">The facts say</text><text x="462" y="503" font-family="Gabarito,sans-serif" font-size="32" font-weight="800" fill="#ffd54a">5 days</text></g>
+</svg>

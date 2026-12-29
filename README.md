@@ -1,5 +1,5 @@
-# Rushit Patel
+# Portfolio website
 
-My portfolio website: https://rushitpatel100-oss.github.io
+https://rushitpatel100-oss.github.io
 
-One page of plain HTML and CSS, published with GitHub Pages.
+Plain HTML pages with one shared `style.css`. The text lives in `build.py` (jobs are in `parts/jobs.html`). After an edit, run `python3 build.py` to rewrite every page.

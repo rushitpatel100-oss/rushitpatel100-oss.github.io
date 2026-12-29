@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket Triage AI | Rushit Patel</title>
+<meta name="description" content="Reads a support ticket and picks the team, priority and type.">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a302c'/%3E%3Cpath d='M8 17l6 6 11-13' fill='none' stroke='%23ffd54a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar"><nav class="in" aria-label="Main"><a class="name" href="index.html">Rushit Patel</a><a href="projects.html" class="on">Projects</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="contact.html">Contact</a></nav></div>
+<header class="band sun small"><div class="in"><a class="back" href="projects.html">&larr; All projects</a><h1>Ticket Triage AI sends support tickets to the right team</h1><p class="lead">It reads a support ticket and picks the team, priority and type. I compared it with simpler models, and the simpler one won two of three tasks.</p></div></header>
+<main id="main">
+<section class="band "><div class="in"><h2>The simpler model often wins</h2><div class=charts><div class="chart"><h3>Which team gets it?</h3><div class="rise"><div><span>Simple model</span><i style="width:64.9%">0.65</i></div><div><span>DistilBERT</span><i class=a style="width:55%">0.55</i></div></div></div><div class="chart"><h3>How urgent is it?</h3><div class="rise"><div><span>Simple model</span><i style="width:67.5%">0.68</i></div><div><span>DistilBERT</span><i class=a style="width:65.4%">0.65</i></div></div></div><div class="chart"><h3>What type is it?</h3><div class="rise"><div><span>Simple model</span><i class=a style="width:87.9%">0.88</i></div><div><span>DistilBERT</span><i style="width:90.4%">0.90</i></div></div></div></div><p class="tech">Macro F1 score on 2,375 test tickets, where 1 is perfect. The simple model is TF-IDF with logistic regression.</p></div></section><section class="band tint"><div class="in"><h2>How it works</h2><div class="facts"><div><h3>Clean the data</h3><p>I kept the English tickets and removed exact copies, so the same ticket can't be in both training and test data. That left 23,748.</p></div><div><h3>Compare fairly</h3><p>Every model is scored on tickets it has never seen, with small teams counting as much as big ones.</p></div><div><h3>Ask a person</h3><p>When the model is less than 60% sure, the ticket goes to a human.</p></div></div><p class="tech">Python, Hugging Face Transformers, scikit-learn, Gradio. The tickets are synthetic.</p><div class="go"><a class=main href="https://github.com/rushitpatel100-oss/ticket-triage-ai">Code and results</a></div></div></section><nav class="in pager" aria-label="More projects"><a href="memorylab.html"><small>Previous project</small>MemoryLab</a><a href="vericore.html"><small>Next project</small>VeriCore</a></nav>
+</main>
+<footer class="band deep"><div class="in end"><div><h2>Let's talk about testing your AI</h2><p>I'm looking for QA, test automation and AI testing roles in India.</p></div><div class="go"><a class="main" href="contact.html">Contact me</a><a href="https://www.linkedin.com/in/rushitmpatel">LinkedIn</a><a href="https://github.com/rushitpatel100-oss">GitHub</a></div></div></footer>
+</body></html>
