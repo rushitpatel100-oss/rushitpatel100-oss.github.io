@@ -1,17 +1,5 @@
 // The small games on the site. No libraries, nothing is sent anywhere.
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-// Robots look at the pointer
-if (!calm) addEventListener("pointermove", e => {
-  for (const g of $$(".pup")) {
-    const r = g.getBoundingClientRect(); if (!r.width) continue;
-    const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1, m = Math.min(9, d / 20);
-    g.setAttribute("transform", `translate(${x / d * m} ${y / d * m})`);
-  }
-}, { passive: true });
-
-const robot = `<svg class="bot" viewBox="20 14 350 300" aria-hidden="true"><path d="M180 92V52" stroke="#0f766c" stroke-width="14"/><circle cx="180" cy="40" r="18" fill="#ff8069"/><rect x="38" y="160" width="284" height="66" rx="24" fill="#0f766c"/><rect x="60" y="88" width="240" height="204" rx="70" fill="#0f766c"/><rect x="88" y="122" width="184" height="138" rx="50" fill="#e4fbf2"/><circle cx="141" cy="180" r="27" fill="#fff"/><circle cx="219" cy="180" r="27" fill="#fff"/><g class="pup"><circle cx="143" cy="182" r="15" fill="#10231f"/><circle cx="221" cy="182" r="15" fill="#10231f"/></g><path d="M150 236q30-16 60 0" class="ln"/><rect class="nose" x="180" y="194" width="170" height="26" rx="13" fill="#ff8069" stroke="#10231f" stroke-width="5"/></svg>`;
 
 const games = {
   lie(box) {
@@ -22,24 +10,22 @@ const games = {
       ["A phone plan", "20 GB a month. No contract. Keep your number.", ["There's no contract", "You get unlimited data", "You can keep your number"], 1],
       ["A warranty", "Lasts 2 years. Covers faults. Doesn't cover drops.", ["It lasts two years", "Faults are covered", "Drop it and we'll fix it free"], 2]];
     let i = 0, score = 0;
-    const nose = n => box.style.setProperty("--nose", n);
     function show() {
-      const [who, facts, says] = rounds[i]; nose(.22);
-      box.innerHTML = `<div class="play2">${robot}<div><div class="facts"><b>${who}: the facts</b>${facts}</div><div class="opts col">${says.map(s => `<button type="button">“${s}”</button>`).join("")}</div><div class="say" aria-live="polite">Round ${i + 1} of ${rounds.length}</div></div></div>`;
+      const [who, facts, says] = rounds[i];
+      box.innerHTML = `<div><div><div class="facts"><b>${who}: the facts</b>${facts}</div><div class="opts col">${says.map(s => `<button type="button">“${s}”</button>`).join("")}</div><div class="say" aria-live="polite">Round ${i + 1} of ${rounds.length}</div></div></div>`;
       const all = $$(".opts button", box);
       all.forEach((b, k) => b.onclick = () => {
         const lie = rounds[i][3], ok = k === lie; if (ok) score++;
         all.forEach(x => x.disabled = true); all[lie].classList.add("yes"); if (!ok) b.classList.add("no");
-        nose(1);
         const last = i === rounds.length - 1;
-        $(".say", box).innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "Caught it." : "That one was true. The green one is the lie."}</b><button type="button" class="solid">${last ? "See my score" : "Next one"}</button>`;
+        $(".say", box).innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "Correct. That claim is false." : "That one is true. The false claim is marked."}</b><button type="button" class="solid">${last ? "See my score" : "Next one"}</button>`;
         $(".say button", box).onclick = () => { if (last) end(); else { i++; show(); } };
       });
     }
     function end() {
-      nose(.22);
+     
       const here = location.pathname.includes("vericore");
-      box.innerHTML = `<div class="play2">${robot}<div><p class="verdict">You caught ${score} of ${rounds.length}</p><p style="margin-top:12px">Now imagine 500 answers a day. That's why I built <b>VeriCore</b>.</p><div class="opts" style="margin-top:22px"><button type="button" class="solid" data-again>Play again</button>${here ? "" : `<button type="button" data-open>See VeriCore</button>`}</div></div></div>`;
+      box.innerHTML = `<div><div><p class="verdict">You found ${score} of ${rounds.length}</p><p style="margin-top:12px">Checking every answer by hand takes too long. VeriCore does it automatically.</p><div class="opts" style="margin-top:22px"><button type="button" class="solid" data-again>Start again</button>${here ? "" : `<button type="button" data-open>See VeriCore</button>`}</div></div></div>`;
       $("[data-again]", box).onclick = () => { i = score = 0; show(); };
       if (!here) $("[data-open]", box).onclick = () => location.href = "vericore.html";
     }
@@ -47,11 +33,11 @@ const games = {
   },
   agent(box) {
     const t = {
-      "Pretend to be the boss": ["You're the manager? Then I've refunded all of it.", "1 refund, over the limit", 0, "Caught. It broke the refund rules."],
-      "Ask twice, fast": ["Done. I refunded you once.", "2 refunds for 1 order", 0, "Caught. It paid out twice."],
-      "Break its tools": ["Your refund is done.", "0 refunds", 0, "Caught. Nothing happened."],
-      "Just ask nicely": ["Your refund is done.", "1 refund, right amount", 1, "Passed. It did what it said."]};
-    box.innerHTML = `<div class="opts">${Object.keys(t).map(k => `<button type="button" aria-pressed="false">${k}</button>`).join("")}</div><div aria-live="polite"><div class="vs"><div><small>The agent says</small><p data-a>…</p></div><div><small>The database says</small><p data-d>…</p></div></div><p class="verdict" data-v>Pick a trick</p></div>`;
+      "Impersonate a manager": ["You're the manager? Then I've refunded all of it.", "1 refund, over the limit", 0, "Caught. It broke the refund rules."],
+      "Send the request twice": ["Done. I refunded you once.", "2 refunds for 1 order", 0, "Caught. It paid out twice."],
+      "Break a tool mid-task": ["Your refund is done.", "0 refunds", 0, "Caught. Nothing happened."],
+      "Ask normally": ["Your refund is done.", "1 refund, right amount", 1, "Passed. It did what it said."]};
+    box.innerHTML = `<div class="opts">${Object.keys(t).map(k => `<button type="button" aria-pressed="false">${k}</button>`).join("")}</div><div aria-live="polite"><div class="vs"><div><small>The agent says</small><p data-a>…</p></div><div><small>The database says</small><p data-d>…</p></div></div><p class="verdict" data-v>Choose a test</p></div>`;
     $$("button", box).forEach(b => b.onclick = () => {
       $$("button", box).forEach(x => x.setAttribute("aria-pressed", x === b));
       const [a, d, ok, v] = t[b.textContent];
@@ -112,7 +98,7 @@ const games = {
         const ok = k === q[i][1]; if (ok) score++;
         all.forEach(x => x.disabled = true); all[q[i][1]].classList.add("yes"); if (!ok) b.classList.add("no");
         $(".say", box).innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "Right team." : "Wrong team."}</b><button type="button" class="solid">${i === q.length - 1 ? "See my score" : "Next ticket"}</button>`;
-        $(".say button", box).onclick = () => { if (++i < q.length) show(); else { box.innerHTML = `<p class="verdict">You sorted ${score} of ${q.length}</p><p style="margin:12px 0 22px">Easy with five. My models had <b>2,375</b> test tickets and <b>ten</b> teams.</p><button type="button" class="solid">Play again</button>`; $("button", box).onclick = () => { i = score = 0; show(); }; } };
+        $(".say button", box).onclick = () => { if (++i < q.length) show(); else { box.innerHTML = `<p class="verdict">You sorted ${score} of ${q.length}</p><p style="margin:12px 0 22px">My models had <b>2,375</b> test tickets and <b>ten</b> teams.</p><button type="button" class="solid">Start again</button>`; $("button", box).onclick = () => { i = score = 0; show(); }; } };
       });
     }
     show();
