@@ -179,7 +179,7 @@ def skills(title, rows):
 page("skills", "Skills | Rushit Patel", "Rushit Patel's skills in AI testing, test automation and delivery, and his certificates.",
      head("Skills", "What I work with, and the projects where you can see it."),
      band('<div class="skill">'
-      + skills("AI testing", [("LLM and RAG evaluation", ["vericore", "memorylab"]), ("Prompt testing", []), ("Red teaming and prompt injection", ["agentqa"]), ("DeepEval, Ragas, Promptfoo", [])])
+      + skills("AI testing", [("LLM and RAG evaluation", ["vericore", "memorylab"]), ("Prompt testing", []), ("Red teaming and prompt injection", ["agentqa"], "Red teaming used in"), ("DeepEval, Ragas, Promptfoo", [])])
       + skills("Test automation", [("Playwright and Selenium", ["vericore", "memorylab"], "Playwright used in"), ("pytest", ["caseforge"]), ("Page Object Model", []), ("API testing with REST and GraphQL", ["vericore"], "REST used in")])
       + skills("Code and delivery", [("Python, JavaScript, SQL", ["vericore", "firstweek"]), ("Git and GitHub Actions (CI/CD)", ["vericore", "agentqa"]), ("Docker", ["vericore", "caseforge"]), ("AWS Lambda and SQS", [])])
       + "</div>")
