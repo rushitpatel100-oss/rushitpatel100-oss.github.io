@@ -1,8 +1,10 @@
 """Writes every page of the site. The words are in content.py. After an edit, run: python3 build.py"""
-import pathlib, re
+import hashlib, pathlib, re
 from html import escape
 from content import *
 here = pathlib.Path(__file__).parent
+# A new version number whenever a file changes, so browsers never mix new pages with old styles
+def versioned(f): return f"{f}?v={hashlib.sha256((here / f).read_bytes()).hexdigest()[:8]}"
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c9ccc8' d='M0 0h16v32H0z'/%3E%3Cpath fill='%232138d6' d='M16 0h16v32H16z'/%3E%3C/svg%3E"
 JOBS = [[re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<li>(.*?)</li>", j)] for j in (here / "parts/jobs.html").read_text().split("<article>")[1:]]
 MENU = [("projects", "Projects"), ("experience", "Experience"), ("skills", "Skills"), ("cv", "CV"), ("contact", "Contact")]
@@ -26,7 +28,7 @@ def page(name, title, desc, body, section=None, theme="ink", footer=True):
 <meta name="viewport" content="width=device-width">
 <link rel="icon" href="{ICON}">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{versioned("style.css")}">
 <script>document.documentElement.classList.add("js")</script>
 {old}</head>
 <body class="p-{theme}">
@@ -36,7 +38,7 @@ def page(name, title, desc, body, section=None, theme="ink", footer=True):
 {body}
 </main>
 {foot}
-<script src="play.js"></script>
+<script src="{versioned("play.js")}"></script>
 </body></html>
 ''')
 
