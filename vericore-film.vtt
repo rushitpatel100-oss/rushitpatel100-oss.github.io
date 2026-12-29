@@ -1,0 +1,209 @@
+WEBVTT
+
+00:00:00.780 --> 00:00:05.140
+This is a real AI chatbot. It answers
+questions for a small bookshop.
+
+00:00:05.420 --> 00:00:08.405
+Ask it when the shop is
+open, and it gets it right.
+
+00:00:08.425 --> 00:00:10.736
+Closed on Sundays and Mondays.
+
+00:00:11.116 --> 00:00:13.839
+Now ask if you can come in on a Monday.
+
+00:00:14.419 --> 00:00:15.619
+It says yes.
+
+00:00:16.149 --> 00:00:18.046
+Nobody wrote that answer.
+
+00:00:18.066 --> 00:00:21.333
+The AI made it up, and it
+sounded just as sure as before.
+
+00:00:23.080 --> 00:00:27.268
+Here are ten answers from the same
+chatbot. Four of them are wrong.
+
+00:00:27.448 --> 00:00:29.088
+Can you tell which?
+
+00:00:32.318 --> 00:00:34.018
+Your customers can't either.
+
+00:00:34.398 --> 00:00:35.728
+VeriCore can.
+
+00:00:37.558 --> 00:00:41.141
+It finds what a chatbot makes
+up, before a customer does.
+
+00:00:43.780 --> 00:00:47.195
+You start with the facts. The
+things that have to be true.
+
+00:00:47.525 --> 00:00:50.498
+Then you add the questions
+that customers really ask.
+
+00:00:50.928 --> 00:00:54.374
+And VeriCore talks to your
+chatbot, just as a customer would.
+
+00:00:54.394 --> 00:00:57.541
+This is a live run.
+Nothing here is scripted.
+
+00:01:03.480 --> 00:01:05.440
+So how does it know what's wrong?
+
+00:01:05.460 --> 00:01:08.320
+First, it splits every
+answer into sentences.
+
+00:01:08.850 --> 00:01:13.327
+Then a small AI model reads one
+sentence, next to one fact, and decides.
+
+00:01:13.347 --> 00:01:16.984
+Does this fact support it? Contradict
+it? Or say nothing about it?
+
+00:01:17.414 --> 00:01:20.024
+Here, it is 99.7 percent sure. Contradicted.
+
+00:01:20.044 --> 00:01:22.914
+And this is the line that proves it.
+
+00:01:23.644 --> 00:01:26.743
+This model can't write
+anything. It can only judge.
+
+00:01:26.763 --> 00:01:28.753
+And it runs on your own computer.
+
+00:01:30.013 --> 00:01:32.074
+But people don't ask neat questions.
+
+00:01:32.094 --> 00:01:34.504
+They ask things like “Can I return it?”
+
+00:01:34.834 --> 00:01:38.973
+So a second model works out what
+they mean by “it”. A used book.
+
+00:01:38.993 --> 00:01:41.154
+And used books cannot be returned.
+
+00:01:43.013 --> 00:01:46.954
+And then there's this one. Five
+working days to return a new book.
+
+00:01:46.974 --> 00:01:48.977
+The judge said that was fine.
+
+00:01:49.507 --> 00:01:52.627
+It was wrong. The shop gives you 28 days.
+
+00:01:53.107 --> 00:01:56.883
+But you can also tell VeriCore what
+a right answer has to mention.
+
+00:01:56.903 --> 00:02:01.434
+So a plain rule, with no AI in
+it, caught what the AI missed.
+
+00:02:03.030 --> 00:02:05.120
+It got six out of ten.
+
+00:02:05.550 --> 00:02:09.601
+Every wrong answer comes with the
+proof, the likely cause, and a fix.
+
+00:02:09.621 --> 00:02:12.481
+And that fix is built
+only from your own facts.
+
+00:02:12.861 --> 00:02:17.048
+So we added those fixes to the chatbot's
+instructions, and asked everything again.
+
+00:02:17.678 --> 00:02:19.018
+Nine out of ten.
+
+00:02:19.748 --> 00:02:23.968
+And the last one? Now it says “new
+books cannot be returned”. Still wrong.
+
+00:02:23.988 --> 00:02:24.968
+Still caught.
+
+00:02:26.463 --> 00:02:30.644
+Chatbots keep changing. And when you
+fix one thing, you can break another.
+
+00:02:31.174 --> 00:02:33.954
+This demo shop has mistakes
+planted on purpose.
+
+00:02:33.974 --> 00:02:37.814
+Its update mends five answers, and
+breaks one that used to be right.
+
+00:02:37.834 --> 00:02:39.954
+VeriCore points straight at it.
+
+00:02:40.484 --> 00:02:42.524
+Some mistakes only turn up now and then.
+
+00:02:42.544 --> 00:02:47.020
+So it can ask the same question five
+times. This one went wrong just once.
+
+00:02:47.650 --> 00:02:50.085
+And it can run every time your code changes.
+
+00:02:50.105 --> 00:02:52.680
+If an answer gets worse, the build fails.
+
+00:02:55.113 --> 00:02:59.065
+Under the hood, there's a web
+app, an API and a database.
+
+00:02:59.085 --> 00:03:03.495
+The judge lives inside the API, and loads
+only when there is something to check.
+
+00:03:03.825 --> 00:03:06.315
+No key. No outside service.
+
+00:03:08.247 --> 00:03:09.959
+But who checks the checker?
+
+00:03:10.489 --> 00:03:13.661
+When the code changes, the
+judge sits an exam of its own.
+
+00:03:13.681 --> 00:03:18.376
+On short texts, it caught all 24 mistakes,
+and never flagged a correct answer.
+
+00:03:18.906 --> 00:03:23.343
+On the tricky ones, it caught 15 out
+of 18. These are the three it missed.
+
+00:03:24.373 --> 00:03:26.746
+So it's a helper, not a guarantee.
+
+00:03:28.880 --> 00:03:31.250
+Your chatbot already sounds sure of itself.
+
+00:03:31.880 --> 00:03:33.218
+Now you can check.
+
+00:03:34.548 --> 00:03:39.227
+The code is private, so if you'd like to
+see it running, ask for a walkthrough.
