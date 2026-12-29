@@ -137,7 +137,7 @@ for skill, cells in MAP:
     trs += f'<tr><th scope="row">{skill}</th>{tds}</tr>'
 page("skills", "Skills | Rushit Patel", "Rushit Patel's skills in AI testing, test automation and delivery, and where he used each one.",
      f'''<section class="intro"><h1 class="huge">Skills, only where I've used them</h1></section>
-<section class="map"><div class="read p-vericore" aria-live="polite"><b>Evaluating LLMs, VeriCore</b><span class="huge">Checks each sentence of an answer against trusted facts</span></div><table><caption class="skip">Where each skill was used</caption><thead><tr><td></td>{head}</tr></thead><tbody>{trs}</tbody></table></section>
+<section class="map"><div class="read p-vericore" aria-live="polite"><b>{MAP[0][0]}, VeriCore</b><span class="huge">{MAP[0][1][0]}</span></div><table><caption class="skip">Where each skill was used</caption><thead><tr><td></td>{head}</tr></thead><tbody>{trs}</tbody></table></section>
 <section class="eng"><div><h2>I also work with</h2><p class="also">{", ".join(ALSO)}</p></div><div><h2>Certificates</h2><dl><div><dt>Agentic AI Certified Foundations Associate</dt><dd>AI agents</dd></div><div><dt>Google Data Analytics Professional Certificate</dt><dd>Data analysis</dd></div><div><dt>Lean Six Sigma Yellow Belt</dt><dd>Process and quality</dd></div></dl></div></section>''')
 
 # ---------- contact ----------

@@ -126,11 +126,12 @@ P = [
 
 # Skills against the places they were used. Order: the five projects, then Sigma AI.
 MAP = [
+ ("Playwright", {0: "45 browser tests in Chromium, Firefox and WebKit", 1: "Opens 18 dashboard screens in a real browser", 3: "Checks at desktop and phone sizes", 5: "Regression suites with the Page Object Model"}),
  ("Evaluating LLMs", {0: "Checks each sentence of an answer against trusted facts", 1: "Repeated benchmarks of local models", 3: "An evaluation studio with labelled cases", 4: "An LLM judge measured on real IBM questions", 5: "Golden datasets, rubrics and LLM-as-a-judge grading"}),
  ("RAG and search", {3: "Keyword, meaning and mixed search compared", 4: "Search methods compared on real help articles", 5: "Tested faithfulness and retrieval relevance"}),
  ("Prompt injection", {1: "Attack and misuse scenarios", 4: "Attacks measured before and after defences", 5: "Prompt injection and tool selection tests"}),
  ("Testing agents", {1: "Checks the database and the trace, not the reply", 5: "Tested multistep task completion"}),
- ("Browser automation", {0: "45 Playwright tests in three browsers", 3: "Playwright checks at desktop and phone sizes", 5: "Selenium and Playwright with the Page Object Model"}),
+ ("Selenium", {5: "Regression suites with the Page Object Model"}),
  ("API testing", {0: "More than 380 tests on a real database", 1: "Contract checks on the refund API", 5: "AI assistant APIs, with reusable mock services"}),
  ("Mutation testing", {1: "17 bugs planted in the agent and API", 2: "Plants bugs to judge every test suite"}),
  ("CI/CD gates", {0: "Every change runs all tests", 1: "Eight stages must pass before release", 2: "Checks on every push", 3: "Three operating systems on every push", 4: "Tests on every push", 5: "Quality gates that flag regressions before release"}),
