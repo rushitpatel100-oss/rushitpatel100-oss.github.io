@@ -18,7 +18,7 @@ const games = {
         const lie = rounds[i][3], ok = k === lie; if (ok) score++;
         all.forEach(x => x.disabled = true); all[lie].classList.add("yes"); if (!ok) b.classList.add("no");
         const last = i === rounds.length - 1;
-        $(".say", box).innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "Correct. That claim is false." : "That one is true. The false claim is marked."}</b><button type="button" class="solid">${last ? "See my score" : "Next one"}</button>`;
+        $(".say", box).innerHTML = `<b>${ok ? "Correct. That claim is false." : "That one is true. The false claim is marked."}</b><button type="button" class="solid">${last ? "See my score" : "Next one"}</button>`;
         $(".say button", box).onclick = () => { if (last) end(); else { i++; show(); } };
       });
     }
@@ -58,7 +58,7 @@ const games = {
     const easy = [[[[2000, 1]], 0, 2799], [[[3000, 2]], 0, 6000], [[[20000, 1]], 0, 18000]];
     const careful = [...easy, [[[10000, 1]], 0, 9000], [[[5000, 1]], 0, 5000], [[[4999, 1]], 0, 5798], [[[100, 100]], 0, "error"], [[[100, 0]], 0, "error"], [[[300, 1]], "SAVE5", 799], [[[300, 1]], "NOPE", "error"]];
     const run = (tests, bug) => tests.map(([items, c, want]) => { let got; try { got = total(items, c, bug); } catch { got = "error"; } return got === want; });
-    const row = (name, r) => { const hit = r.includes(false); return `<div><small>${name}</small><div class="dots" aria-hidden="true">${r.map(ok => `<i${ok ? "" : ' class="f"'}>${ok ? "✓" : "✗"}</i>`).join("")}</div><p class="${hit ? "good" : "bad"}">${hit ? "Bug caught" : "Bug missed"}</p></div>`; };
+    const row = (name, r) => { const hit = r.includes(false); return `<div><small>${name}</small><div class="dots" aria-hidden="true">${r.map(ok => `<i${ok ? "" : ' class="f"'}>${ok ? "✓" : "✗"}</i>`).join("")}</div><p class="${hit ? "good" : ""}">${hit ? "Bug caught" : "Bug missed"}</p></div>`; };
     box.innerHTML = `<div class="opts">${bugs.map(b => `<button type="button" aria-pressed="false">${b}</button>`).join("")}</div><div class="vs" aria-live="polite"></div>`;
     const draw = bug => $(".vs", box).innerHTML = row("3 easy tests", run(easy, bug)) + row("10 careful tests", run(careful, bug));
     $$("button", box).forEach((b, i) => b.onclick = () => { $$("button", box).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(i); });
@@ -97,7 +97,7 @@ const games = {
       all.forEach((b, k) => b.onclick = () => {
         const ok = k === q[i][1]; if (ok) score++;
         all.forEach(x => x.disabled = true); all[q[i][1]].classList.add("yes"); if (!ok) b.classList.add("no");
-        $(".say", box).innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "Right team." : "Wrong team."}</b><button type="button" class="solid">${i === q.length - 1 ? "See my score" : "Next ticket"}</button>`;
+        $(".say", box).innerHTML = `<b>${ok ? "Right team." : "Wrong team."}</b><button type="button" class="solid">${i === q.length - 1 ? "See my score" : "Next ticket"}</button>`;
         $(".say button", box).onclick = () => { if (++i < q.length) show(); else { box.innerHTML = `<p class="verdict">You sorted ${score} of ${q.length}</p><p style="margin:12px 0 22px">My models had <b>2,375</b> test tickets and <b>ten</b> teams.</p><button type="button" class="solid">Start again</button>`; $("button", box).onclick = () => { i = score = 0; show(); }; } };
       });
     }
@@ -106,61 +106,70 @@ const games = {
 };
 for (const box of $$("[data-game]")) games[box.dataset.game](box);
 
-// Home: ask another question. Showing an answer restarts its animation.
-const asks = $$(".asks button");
-asks.forEach((b, k) => b.onclick = () => {
-  asks.forEach((x, i) => { x.setAttribute("aria-pressed", i === k); $("#a" + i).hidden = true; });
-  void $("#a" + k).offsetWidth; $("#a" + k).hidden = false; count();
-});
+// Home: find the five mistakes. Colour spreads from where you pressed.
+const poster = $(".poster");
+if (poster) {
+  const wrongs = $$("[data-wrong]", poster); let found = [];
+  try { found = JSON.parse(sessionStorage.found || "[]"); } catch {}
+  const paint = () => {
+    wrongs.forEach(f => { const on = found.includes(f.dataset.wrong); f.classList.toggle("fixed", on); $(".fix", f).inert = !on; });
+    $$(".pips i").forEach((p, i) => { const f = found[i] && $(`[data-wrong="${found[i]}"]`, poster); p.style.background = f ? getComputedStyle(f).getPropertyValue("--p") : ""; });
+    const all = found.length === wrongs.length;
+    $("#score").textContent = `${found.length} of ${wrongs.length} found`;
+    $(".ask").hidden = all; $(".ask.done").hidden = !all; $("#all").hidden = all; $("#see").hidden = !all;
+  };
+  const fix = (f, x, y) => {
+    if (found.includes(f.dataset.wrong)) return;
+    const r = f.getBoundingClientRect();
+    f.style.setProperty("--x", (x ? x - r.left : r.width / 2) + "px"); f.style.setProperty("--y", (y ? y - r.top : r.height / 2) + "px");
+    found.push(f.dataset.wrong); try { sessionStorage.found = JSON.stringify(found); } catch {}
+    paint();
+  };
+  wrongs.forEach(f => $("button", f).onclick = e => {
+    const act = () => { fix(f, e.clientX, e.clientY); $(".fix a", f).focus({ preventScroll: true }); };
+    if (f.dataset.wrong !== "agentqa") return act();
+    $(".huge", f).textContent = "Done. I emailed him"; setTimeout(act, 1100);
+  });
+  $$(".true button", poster).forEach(b => b.onclick = () => { b.parentElement.classList.add("seen"); $(".by", b.parentElement).hidden = false; $("#score").textContent = "That one is true"; });
+  $("#all").onclick = () => wrongs.filter(f => !found.includes(f.dataset.wrong)).forEach((f, i) => setTimeout(() => fix(f), i * 260));
+  paint();
+}
 
-// Coverage map: what each square stands for
+// Skills: what each square stands for
 for (const map of $$(".map")) {
+  const read = $(".read", map), all = $$("td button", map);
   const pick = b => {
-    $$("button", map).forEach(x => x.classList.toggle("sel", x === b));
-    $(".read b", map).textContent = `${b.closest("tr").cells[0].textContent}, ${b.dataset.w}`;
-    $(".read span", map).textContent = b.dataset.t;
+    all.forEach(x => x.classList.toggle("sel", x === b));
+    read.className = "read " + b.classList[0];
+    $("b", read).textContent = `${b.closest("tr").cells[0].textContent}, ${b.dataset.w}`;
+    $("span", read).textContent = b.dataset.t;
   };
-  $$("button", map).forEach(b => { b.onclick = () => pick(b); b.onfocus = () => pick(b); b.onpointerenter = e => e.pointerType === "mouse" && pick(b); });
-  $("button", map).classList.add("sel");
+  all.forEach(b => { b.onclick = () => pick(b); b.onfocus = () => pick(b); b.onpointerenter = e => e.pointerType === "mouse" && pick(b); });
+  all[0].classList.add("sel");
 }
 
-// Case studies: walk through the system
-for (const sys of $$(".sys")) {
-  const nodes = $$(".nodes button", sys), run = $(".run", sys); let timer;
-  const pick = n => { nodes.forEach((b, i) => { b.setAttribute("aria-pressed", i === n); b.parentElement.classList.toggle("done", i < n); }); $(".desc", sys).textContent = nodes[n].dataset.t; };
-  const stop = () => { clearTimeout(timer); timer = 0; run.textContent = "Run it from start to finish"; };
-  nodes.forEach((b, i) => b.onclick = () => { stop(); pick(i); });
-  run.onclick = () => {
-    if (timer) return stop();
-    run.textContent = "Stop"; let n = 0;
-    const step = () => { pick(n); timer = ++n < nodes.length ? setTimeout(step, 1400 + nodes[n - 1].dataset.t.length * 28) : setTimeout(stop, 1500); };
-    step();
+// Case studies: each step takes its colour as you reach it
+const steps = $$(".step");
+if (steps.length) {
+  const rail = $$(".rail li");
+  const track = () => {
+    const line = innerHeight * .62; let now = -1;
+    steps.forEach((s, i) => { const past = s.getBoundingClientRect().top < line; s.classList.toggle("past", past); rail[i].classList.toggle("past", past); if (past) now = i; });
+    rail.forEach((r, i) => r.classList.toggle("now", i === now));
   };
+  addEventListener("scroll", track, { passive: true }); addEventListener("resize", track); track();
 }
-
-// Show the proof: every claim gets its source
-const root = document.documentElement, proof = $(".proofbtn"), tally = $(".tally");
-const count = () => {
-  const on = root.classList.contains("proof"), seen = $$(".cl").filter(x => !x.closest("[hidden]")), all = seen.length, mine = seen.filter(x => x.classList.contains("mine")).length;
-  proof.setAttribute("aria-pressed", on);
-  tally.textContent = !on ? "" : !all ? "No claims to check on this page. Open a project's case study to see its proof." : `${all} ${all === 1 ? "claim" : "claims"} on this page. ` + (!mine ? "Every one links to public proof." : mine === all ? "This is my own account, so ask me about it." : `${all - mine} ${all - mine === 1 ? "links" : "link"} to proof. The rest is my own account, so ask me about it.`);
-  $$("details.old").forEach(d => { if (on) d.open = true; });
-};
-proof.onclick = () => { root.classList.toggle("proof"); try { sessionStorage.proof = root.classList.contains("proof") ? "1" : ""; } catch {} count(); };
-count();
 
 for (const b of $$("[data-copy]")) b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Email copied"; } catch { b.textContent = b.dataset.copy; } };
 
 // Projects page: one project fills the screen, in its own colour
 const panels = $$(".panel");
 if (panels.length) {
-  document.documentElement.classList.add("js");
   let at = 0;
   const show = n => {
     at = (n + panels.length) % panels.length;
     panels.forEach((p, i) => p.classList.toggle("show", i === at));
     $$(".tabs a").forEach((a, i) => i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-    document.body.className = "p-" + panels[at].id;
     $("#count").textContent = `${at + 1} of ${panels.length}`;
   };
   const move = n => { const go = () => { show(n); }; document.startViewTransition && !matchMedia("(prefers-reduced-motion:reduce)").matches ? document.startViewTransition(go) : go(); at = (n + panels.length) % panels.length; history.replaceState(null, "", "#" + panels[at].id); };
@@ -169,5 +178,5 @@ if (panels.length) {
   $$("[data-step]").forEach(b => b.onclick = () => move(at + +b.dataset.step));
   addEventListener("keydown", e => { if (e.key === "ArrowRight") move(at + 1); if (e.key === "ArrowLeft") move(at - 1); });
   addEventListener("hashchange", fromHash);
-  fromHash(); scrollTo(0, 0);
+  fromHash(); if (location.hash) requestAnimationFrame(() => scrollTo(0, 0));
 }

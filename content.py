@@ -4,12 +4,42 @@ LI = "https://www.linkedin.com/in/rushitmpatel"
 MAIL = "rushitpatel100@gmail.com"
 A, C, M, T = GH + "/AgentQA/blob/main/", GH + "/caseforge/blob/main/", GH + "/MemoryLab/blob/main/", GH + "/ticket-triage-ai/blob/main/"
 
-# The home page's answers. [made up|the truth] marks the planted mistakes.
-ANSWERS = [
- ("Who is Rushit Patel?", [("Rushit Patel is an AI QA engineer.", LI, "LinkedIn"), "He finds out what chatbots and AI agents get wrong.", "He tested AI at Sigma AI [for ten years|from 2024 to 2026].", ("He builds his own tools to do it.", GH, "GitHub")]),
- ("What has he built?", [("VeriCore checks every sentence a chatbot says.", "vericore.html", "Watch it"), ("AgentQA checks what an agent did, not what it claims.", GH + "/AgentQA", "Code"), ("CaseForge writes tests and proves they catch bugs.", GH + "/caseforge", "Code"), ("In his ticket project, [the biggest|the simplest] model won two of three tasks.", T + "README.md#results", "Results")]),
- ("Is he available?", ["Yes, for QA, test automation and AI testing roles.", "He is based in [London|India].", "He has a master's degree and three certificates.", "Email or LinkedIn will reach him."]),
+# The home page: what the AI wrote, and what is true. Wrong lines name the project that catches that kind of mistake.
+# (area on the page, the AI's line, the correction, kind of mistake, project)
+WRONG = [
+ ("a", "Testing AI since 1998", "Testing AI since 2024", "It made up a date", "vericore"),
+ ("b", "Lives in London", "Moved. Now in India", "It used an old fact", "memorylab"),
+ ("e", "Three tests passed, so his code has no bugs", "Those tests missed 10 of 23 planted bugs", "It trusted weak tests", "caseforge"),
+ ("g", "Ideal job: event manager", "QA, test automation and AI testing roles", "It was 41% sure and guessed", "ticket-triage"),
+ ("h", "Email him for me", "Nothing was sent", "It said “done” and did nothing", "agentqa"),
 ]
+RIGHT = [("c", "Built five AI projects", "projects.html", "See them"), ("d", "Master's degree, University of Hertfordshire", "experience.html", "See my education"), ("f", "Worked at Sigma AI", LI, "Check on LinkedIn")]
+
+# The one result shown on the home page, chosen to answer the problem beside it
+PROOF = {
+ "vericore": ("24 of 24", "problems caught in short sources"),
+ "agentqa": ("17 of 17", "planted bugs caught"),
+ "caseforge": ("56.5 to 100%", "of planted bugs caught, first version to last"),
+ "memorylab": ("0", "facts replaced until a person says yes"),
+ "ticket-triage": ("0%", "of tickets automated, because nothing met the safety limit"),
+}
+# What the AI says, and what the project finds
+PAIR = {
+ "vericore": ("Breakfast is included.", "The facts say it costs extra."),
+ "agentqa": ("Your refund is done.", "0 refunds in the database."),
+ "caseforge": ("All tests passed.", "They missed 10 of 23 planted bugs."),
+ "memorylab": ("The party is in the Maple Room.", "It moved to the Cedar Room."),
+ "ticket-triage": ("Send it to Billing.", "Only 41% sure. Ask a person."),
+}
+MISTAKE = {"vericore": "AI makes things up", "agentqa": "AI says it's done when it isn't", "caseforge": "AI writes tests that catch nothing", "memorylab": "AI forgets what changed", "ticket-triage": "AI guesses when it should ask"}
+# One example, followed through each part of the system
+TRACE = {
+ "vericore": ("Follow one answer through it", ["Fact: breakfast costs extra.", "“Is breakfast included?” “Yes, every day.”", "“Breakfast is included every day.”", "Doesn't follow from the facts.", "Made up. Say instead: “Breakfast costs extra.”"]),
+ "agentqa": ("Follow one refund through it", ["One order. One refund. No more.", "Next action: refund the order.", "Refund: allowed. Anything else: refused.", "Refund paid. The reply gets lost on the way back.", "Before: 0 refunds. After: 1. Not 2.", "8 of 8 stages passed. Release."]),
+ "caseforge": ("Follow one requirement through it", ["Orders of $100.00 or more get 10% off.", "So $100.00 should cost $90.00.", "Test: exactly $100.00 costs $90.00.", "Expected $90.00. Got $100.00.", "Change 10% to 11%. Do the tests notice?", "Every planted bug caught. Accepted."]),
+ "memorylab": ("Follow one new fact through it", ["“The party moved to the Cedar Room.”", "Replace the Maple Room?", "No “from X to Y” in the wording. Uncertain.", "You: yes, replace it.", "Cedar Room: current. Maple Room: replaced. Projector: untouched.", "“Where's the party?” “The Cedar Room.”"]),
+ "ticket-triage": ("Follow one ticket through it", ["“I was charged twice this month.”", "Billing. 41% sure.", "Under 60%. Stop.", "Three help articles found.", "None of them answers this.", "Send it to a person."]),
+}
 
 # (text, where to check it, link label). No link means it is on request or his own account.
 P = [
@@ -110,4 +140,4 @@ MAP = [
  ("Docker", {0: "Runs the whole app", 2: "Runs code you don't trust"}),
 ]
 ALSO = ["DeepEval", "Ragas", "Promptfoo", "JavaScript", "GraphQL", "Git", "AWS Lambda", "SQS"]
-SIGMA = ["Evaluation suites", "Browser automation", "Quality gates", "Adversarial testing", "API validation"]
+SIGMA = ["Are the answers right?", "Does it work in every browser?", "Did the new version get worse?", "Can it be tricked?", "Do the parts work together?"]
