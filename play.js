@@ -180,3 +180,13 @@ if (panels.length) {
   addEventListener("hashchange", fromHash);
   fromHash(); if (location.hash) requestAnimationFrame(() => scrollTo(0, 0));
 }
+
+// A click on the picture of a film does nothing in most browsers, so it gets a real play button.
+document.querySelectorAll(".film").forEach(f => {
+  const v = f.querySelector("video"), b = f.querySelector("button");
+  const start = e => { e.preventDefault(); v.play().then(() => v.focus({ preventScroll: true }), () => { v.controls = true; }); };
+  b.hidden = false; v.controls = false; // the usual controls come with the first play
+  b.onclick = start;
+  v.addEventListener("click", e => { if (!b.hidden) start(e); });
+  v.addEventListener("play", () => { b.hidden = true; v.controls = true; });
+});

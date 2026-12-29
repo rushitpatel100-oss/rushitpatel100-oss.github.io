@@ -79,6 +79,7 @@ GAME = {
  "memorylab": ("memory", "Now change its memory", "Give it a new fact and decide what it keeps.", "A small copy of the idea, with made-up notes."),
  "ticket-triage": ("sort", "Now sort some tickets", "Five tickets, four teams. Where does each one go?", "Tickets written for this page."),
 }
+PLAY = {"vericore": "Play the film, 3 min 42 s", "memorylab": "Play, 39 seconds"}
 TRACKS = {"vericore": '<track kind="captions" srclang="en" label="English" src="vericore-film.vtt">'}
 MEDIA = {
  "vericore": ("video", "vericore-film.mp4", "vericore-film.jpg", 1920, 1080, "VeriCore film with sound, 3 minutes 42 seconds. Captions can be switched on", "A real test of a real chatbot, in under four minutes. Turn the sound on, or switch on captions"),
@@ -102,7 +103,7 @@ def case(i, p):
     media = ""
     if pid in MEDIA:
         t, src, poster, w, h, alt, capt = MEDIA[pid]
-        tag = f'<video controls playsinline preload="none" width="{w}" height="{h}" poster="{poster}" aria-label="{alt}"><source src="{src}" type="video/mp4">{TRACKS.get(pid, "")}</video>' if t == "video" else f'<img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{alt}">'
+        tag = f'<div class="film"><video controls playsinline preload="none" width="{w}" height="{h}" poster="{poster}" aria-label="{alt}"><source src="{src}" type="video/mp4">{TRACKS.get(pid, "")}</video><button type="button" hidden>{PLAY[pid]}</button></div>' if t == "video" else f'<img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{alt}">'
         media = f'<figure class="media">{tag}<figcaption>{capt}</figcaption></figure>'
     code = f'<a href="{p["code"]}">Read the code on GitHub</a>' if p["code"] else '<a href="contact.html">The code is private. Ask me for a walkthrough</a>'
     body = f'''<section class="duo top"><div class="half said"><div><a class="back" href="projects.html#{pid}">All projects</a><h1 class="huge">{p["name"]}</h1></div><div><small>The AI says</small><p class="huge">{a}</p></div></div><div class="half found"><div><p class="lead">{p["line"]}</p>{go(*links)}</div><div><small>{p["name"]} finds</small><p class="huge">{b}</p></div></div></section>
