@@ -78,17 +78,6 @@ const games = {
     $$("button", box).forEach((b, i) => b.onclick = () => { $$("button", box).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(i); });
     $("button", box).click();
   },
-  week(box) {
-    const d = [
-      ["Mon", "Maya, your manager", "The dashboard says our assistant is right 90% of the time. Support doesn't believe it. Find out."],
-      ["Tue", "Sam, from support", "Three customers were told they were covered. The clause said nothing of the sort."],
-      ["Wed", "Dev, your tech lead", "Nice progress. Now write tests, so this doesn't quietly come back."],
-      ["Thu", "Maya, your manager", "I present to leadership tomorrow. Can we trust the number? Tell me in plain sentences."],
-      ["Fri", "Everyone", "Retro time. What went well, and what would you do differently?"]];
-    box.innerHTML = `<div class="opts">${d.map(x => `<button type="button" aria-pressed="false">${x[0]}</button>`).join("")}</div><div class="vs" style="grid-template-columns:minmax(0,1fr)" aria-live="polite"><div><small></small><p></p></div></div>`;
-    $$("button", box).forEach((b, i) => b.onclick = () => { $$("button", box).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".vs small", box).textContent = d[i][1]; $(".vs p", box).textContent = `“${d[i][2]}”`; });
-    $("button", box).click();
-  },
   memory(box) {
     let notes, used;
     const tell = [
