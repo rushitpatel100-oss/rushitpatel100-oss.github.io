@@ -2,4 +2,9 @@
 
 https://rushitpatel100-oss.github.io
 
-Plain HTML pages with one shared `style.css`. The text lives in `build.py` (jobs are in `parts/jobs.html`). After an edit, run `python3 build.py` to rewrite every page.
+Plain HTML with one stylesheet and one script, no framework.
+
+- `content.py`: the words, facts and links to proof
+- `build.py`: writes every page. Run `python3 build.py` after an edit
+- `style.css`, `play.js`: the look and the interactions
+- `Rushit-Patel-CV.pdf`: printed from `cv.html`

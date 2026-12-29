@@ -106,6 +106,51 @@ const games = {
 };
 for (const box of $$("[data-game]")) games[box.dataset.game](box);
 
+// Home: ask another question. Showing an answer restarts its animation.
+const asks = $$(".asks button");
+asks.forEach((b, k) => b.onclick = () => {
+  asks.forEach((x, i) => { x.setAttribute("aria-pressed", i === k); $("#a" + i).hidden = true; });
+  void $("#a" + k).offsetWidth; $("#a" + k).hidden = false; count();
+});
+
+// Coverage map: what each square stands for
+for (const map of $$(".map")) {
+  const pick = b => {
+    $$("button", map).forEach(x => x.classList.toggle("sel", x === b));
+    $(".read b", map).textContent = `${b.closest("tr").cells[0].textContent}, ${b.dataset.w}`;
+    $(".read span", map).textContent = b.dataset.t;
+  };
+  $$("button", map).forEach(b => { b.onclick = () => pick(b); b.onfocus = () => pick(b); b.onpointerenter = e => e.pointerType === "mouse" && pick(b); });
+  $("button", map).classList.add("sel");
+}
+
+// Case studies: walk through the system
+for (const sys of $$(".sys")) {
+  const nodes = $$(".nodes button", sys), run = $(".run", sys); let timer;
+  const pick = n => { nodes.forEach((b, i) => { b.setAttribute("aria-pressed", i === n); b.parentElement.classList.toggle("done", i < n); }); $(".desc", sys).textContent = nodes[n].dataset.t; };
+  const stop = () => { clearTimeout(timer); timer = 0; run.textContent = "Run it from start to finish"; };
+  nodes.forEach((b, i) => b.onclick = () => { stop(); pick(i); });
+  run.onclick = () => {
+    if (timer) return stop();
+    run.textContent = "Stop"; let n = 0;
+    const step = () => { pick(n); timer = ++n < nodes.length ? setTimeout(step, 1400 + nodes[n - 1].dataset.t.length * 28) : setTimeout(stop, 1500); };
+    step();
+  };
+}
+
+// Show the proof: every claim gets its source
+const root = document.documentElement, proof = $(".proofbtn"), tally = $(".tally");
+const count = () => {
+  const on = root.classList.contains("proof"), seen = $$(".cl").filter(x => !x.closest("[hidden]")), all = seen.length, mine = seen.filter(x => x.classList.contains("mine")).length;
+  proof.setAttribute("aria-pressed", on);
+  tally.textContent = !on ? "" : !all ? "No claims to check on this page. Open a project's case study to see its proof." : `${all} ${all === 1 ? "claim" : "claims"} on this page. ` + (!mine ? "Every one links to public proof." : mine === all ? "This is my own account, so ask me about it." : `${all - mine} ${all - mine === 1 ? "links" : "link"} to proof. The rest is my own account, so ask me about it.`);
+  $$("details.old").forEach(d => { if (on) d.open = true; });
+};
+proof.onclick = () => { root.classList.toggle("proof"); try { sessionStorage.proof = root.classList.contains("proof") ? "1" : ""; } catch {} count(); };
+count();
+
+for (const b of $$("[data-copy]")) b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Email copied"; } catch { b.textContent = b.dataset.copy; } };
+
 // Projects page: one project fills the screen, in its own colour
 const panels = $$(".panel");
 if (panels.length) {
@@ -118,7 +163,7 @@ if (panels.length) {
     document.body.className = "p-" + panels[at].id;
     $("#count").textContent = `${at + 1} of ${panels.length}`;
   };
-  const move = n => { show(n); history.replaceState(null, "", "#" + panels[at].id); };
+  const move = n => { const go = () => { show(n); }; document.startViewTransition && !matchMedia("(prefers-reduced-motion:reduce)").matches ? document.startViewTransition(go) : go(); at = (n + panels.length) % panels.length; history.replaceState(null, "", "#" + panels[at].id); };
   const fromHash = () => { const i = panels.findIndex(p => "#" + p.id === location.hash); show(i < 0 ? 0 : i); };
   $$(".tabs a").forEach((a, i) => a.onclick = e => { e.preventDefault(); move(i); });
   $$("[data-step]").forEach(b => b.onclick = () => move(at + +b.dataset.step));
