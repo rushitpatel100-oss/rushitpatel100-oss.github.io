@@ -9,7 +9,7 @@ A, C, M, T = GH + "/AgentQA/blob/main/", GH + "/caseforge/blob/main/", GH + "/Me
 WRONG = [
  ("a", "Testing AI since 1998", "Testing AI since 2024", "It made up a date", "vericore"),
  ("b", "Lives in London", "Moved. Now in India", "It used an old fact", "memorylab"),
- ("e", "Three tests passed, so his code has no bugs", "Those tests missed 10 of 23 planted bugs", "It trusted weak tests", "caseforge"),
+ ("e", "Three tests passed, so his code has no bugs", "Those tests missed 12 of 28 planted bugs", "It trusted weak tests", "caseforge"),
  ("g", "Ideal job: event manager", "QA, test automation and AI testing roles", "It was 41% sure and guessed", "ticket-triage"),
  ("h", "Email him for me", "Nothing was sent", "It said “done” and did nothing", "agentqa"),
 ]
@@ -19,7 +19,7 @@ RIGHT = [("c", "Built five AI projects", "projects.html", "See them"), ("d", "Ma
 PROOF = {
  "vericore": ("24 of 24", "problems caught in short sources"),
  "agentqa": ("17 of 17", "planted bugs caught"),
- "caseforge": ("56.5 to 100%", "of planted bugs caught, first version to last"),
+ "caseforge": ("57.1 to 100%", "of planted bugs caught, first version to last"),
  "memorylab": ("0", "facts replaced until a person says yes"),
  "ticket-triage": ("0%", "of tickets automated, because nothing met the safety limit"),
 }
@@ -27,7 +27,7 @@ PROOF = {
 PAIR = {
  "vericore": ("Breakfast is included.", "The facts say it costs extra."),
  "agentqa": ("Your refund is done.", "0 refunds in the database."),
- "caseforge": ("All tests passed.", "They missed 10 of 23 planted bugs."),
+ "caseforge": ("All tests passed.", "They missed 12 of 28 planted bugs."),
  "memorylab": ("The party is in the Maple Room.", "It moved to the Cedar Room."),
  "ticket-triage": ("Send it to Billing.", "Only 41% sure. Ask a person."),
 }
@@ -87,7 +87,7 @@ P = [
          ("Requirements before code", "A model that sees the code tends to confirm what it does, bugs included. So the first step hides it."),
          ("Eight narrow tools, no shell", "Fewer tools mean fewer mistakes, and less risk if a source file tries to steer the model.")],
   tests=[("Branch coverage", "At least 90% by default"), ("Mutation score", "At least 80% by default"), ("Traceability", "Every requirement needs a test"), ("Honest failures", "A real defect becomes a bug report and a test that fails loudly once it is fixed")],
-  results=[("56.5%", "of planted bugs caught by the first version", C + "README.md", "Demo table"), ("100%", "caught by the final version", C + "README.md", "Demo table"), ("$100.00", "the exact order value where it found the bug hidden in the sample", C + "README.md", "Demo table")],
+  results=[("57.1%", "of planted bugs caught by the first version", C + "README.md", "Demo table"), ("100%", "caught by the final version", C + "README.md", "Demo table"), ("$100.00", "the exact order value where it found the bug hidden in the sample", C + "README.md", "Demo table")],
   limits="In the demo the model's replies are scripted, while the test runs are real. The figures show how the pipeline works, not how good a model is.",
   tech=["Python", "pytest", "Claude API", "Ollama", "Docker"], code=GH + "/caseforge"),
  dict(id="memorylab", name="MemoryLab", q="Does it know what changed?", hook="An AI memory that you control",

@@ -79,12 +79,13 @@ GAME = {
  "memorylab": ("memory", "Now change its memory", "Give it a new fact and decide what it keeps.", "A small copy of the idea, with made-up notes."),
  "ticket-triage": ("sort", "Now sort some tickets", "Five tickets, four teams. Where does each one go?", "Tickets written for this page."),
 }
-PLAY = {"vericore": "Play the film, 3 min 42 s", "memorylab": "Play, 39 seconds"}
-TRACKS = {"vericore": '<track kind="captions" srclang="en" label="English" src="vericore-film.vtt">'}
+PLAY = {"vericore": "Play the film, 3 min 42 s", "caseforge": "Play the film, 4 min 40 s", "memorylab": "Play, 39 seconds"}
+TRACKS = {"vericore": '<track kind="captions" srclang="en" label="English" src="vericore-film.vtt">',
+          "caseforge": '<track kind="captions" srclang="en" label="English" src="caseforge-film.vtt">'}
 MEDIA = {
  "vericore": ("video", "vericore-film.mp4", "vericore-film.jpg", 1920, 1080, "VeriCore film with sound, 3 minutes 42 seconds. Captions can be switched on", "A real test of a real chatbot, in under four minutes. Turn the sound on, or switch on captions"),
  "agentqa": ("img", "agentqa.jpg", None, 1600, 666, "AgentQA dashboard: the release is blocked until its evidence is checked again, with four recorded results that passed", "The code changed, so the release is blocked"),
- "caseforge": ("img", "caseforge.jpg", None, 1400, 855, "CaseForge report: 100% branch coverage, 100% mutation score, 10 test cases and 1 bug found", "The report from the demo run"),
+ "caseforge": ("video", "caseforge-film.mp4", "caseforge-film.jpg", 1920, 1080, "CaseForge film with sound, 4 minutes 40 seconds. Captions can be switched on", "How weak tests get caught, in under five minutes. The figures come from recorded runs. Turn the sound on, or switch on captions"),
  "memorylab": ("video", "memorylab-demo.mp4", "memorylab.jpg", 1440, 1080, "MemoryLab walkthrough, 39 seconds, with made-up data", "The real thing, in 39 seconds"),
 }
 
