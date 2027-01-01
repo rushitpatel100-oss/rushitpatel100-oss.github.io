@@ -5,7 +5,7 @@ from content import *
 here = pathlib.Path(__file__).parent
 # A new version number whenever a file changes, so browsers never mix new pages with old styles
 def versioned(f): return f"{f}?v={hashlib.sha256((here / f).read_bytes()).hexdigest()[:8]}"
-ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c9ccc8' d='M0 0h16v32H0z'/%3E%3Cpath fill='%232138d6' d='M16 0h16v32H16z'/%3E%3C/svg%3E"
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd94a' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23465567' d='M16 0h16v32H16z'/%3E%3Cpath fill='%23fff' d='M15 0h2v32h-2z'/%3E%3C/svg%3E"
 JOBS = [[re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<li>(.*?)</li>", j)] for j in (here / "parts/jobs.html").read_text().split("<article>")[1:]]
 MENU = [("projects", "Projects"), ("experience", "Experience"), ("skills", "Skills"), ("cv", "CV"), ("contact", "Contact")]
 NAME = {p["id"]: p["name"] for p in P}
@@ -31,7 +31,7 @@ def page(name, title, desc, body, section=None, theme="ink", footer=True):
 <link rel="stylesheet" href="{versioned("style.css")}">
 <script>document.documentElement.classList.add("js")</script>
 {old}</head>
-<body class="p-{theme}">
+<body class="p-{theme} at-{name}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Main"><a class="name" href="index.html">Rushit Patel</a>{nav}</nav></header>
 <main id="main">
@@ -48,22 +48,7 @@ def pair(i, tag="p"):
     return f'''<div class="half said"><small>The AI says</small><{tag} class="huge">{a}</{tag}></div><div class="half found p-{i}"><small>{NAME[i]} finds</small><{tag} class="huge">{b}</{tag}></div>'''
 
 
-# ---------- home ----------
-def wrong(area, said, now, kind, pid):
-    extra = f'<a href="mailto:{MAIL}">Email me yourself</a>' if pid == "agentqa" else ""
-    return f'''<div class="f f-{area} p-{pid}" data-wrong="{pid}"><button type="button"><span class="huge">{said}</span></button><div class="fix"><s>{said}</s><p class="huge">{now}</p><p class="by">{kind}. <a href="{pid}.html">{NAME[pid]} catches that</a>{extra}</p></div></div>'''
-
-
-def right(area, said, url, label):
-    return f'''<div class="f f-{area} true"><button type="button"><span class="huge">{said}</span></button><p class="by" hidden>This one is true. <a href="{url}">{label}</a></p></div>'''
-
-
-fields = sorted([(w[0], wrong(*w)) for w in WRONG] + [(r[0], right(*r)) for r in RIGHT])
-ledger = "".join(f'''<a class="led p-{p["id"]}" href="{p["id"]}.html"><span class="half said"><span class="mid">{MISTAKE[p["id"]]}</span></span><span class="half found"><span class="nm">{p["name"]}</span><span class="mid">{PROOF[p["id"]][0]}</span><span>{PROOF[p["id"]][1]}</span></span></a>''' for p in P)
-page("index", "Rushit Patel, AI QA engineer", "Rushit Patel is an AI QA engineer. An AI wrote his profile and got five things wrong. Can you find them?",
-     f'''<section class="poster"><div class="f f-me"><h1>Rushit Patel finds what AI gets wrong</h1><div class="task"><p class="ask">I'm an AI QA engineer. An AI wrote the rest of this page about me, and <b>five of its lines are wrong.</b> Pick the ones you don't believe.</p><p class="ask done" hidden><b>Five out of five.</b> You just did my job. Now see how I do it on real AI systems.</p><div class="score"><span class="pips" aria-hidden="true">{"<i></i>" * 5}</span><span id="score" role="status">0 of 5 found</span></div><div class="go"><button type="button" id="all" class="main">Show me all five</button><a class="main" id="see" href="projects.html" hidden>See my projects</a><a href="cv.html">CV</a><a href="{LI}">LinkedIn</a><a href="{GH}">GitHub</a></div></div></div>{"".join(f for _, f in fields)}</section>
-<p class="fine">I planted the five mistakes. The results below are real, and each case study links to its source where it's public.</p>
-<section class="ledger"><h2 class="huge">AI fails in patterns. I build tools that catch them.</h2>{ledger}</section>''')
+# The home page is index.html itself. It is edited by hand.
 
 # ---------- projects, one at a time ----------
 tabs = "".join(f'<a class="p-{p["id"]}" href="#{p["id"]}">{p["name"]}</a>' for p in P)
@@ -127,7 +112,7 @@ def short(title, where, when, items):
     return f'<details class="old"><summary><b>{title}</b><span>{where}</span><span>{when}</span></summary><ul>{"".join(f"<li>{t}</li>" for t in items)}</ul></details>'
 page("experience", "Experience | Rushit Patel", "Rushit Patel's work experience in AI QA, and his education.",
      f'''<section class="intro"><h1 class="huge">At Sigma AI, I tested AI before it reached people</h1><p class="lead">AI QA Engineer. Sigma AI, London, UK. Jul 2024 to Oct 2026</p></section>{rows}
-<section class="eng"><div><h2>Before that</h2>{short("Transcriber", "Sigma AI, London, UK", "Mar 2024 to Jun 2024", JOBS[1])}{short("Event Coordinator", "Soho House &amp; Co, London, UK", "May 2023 to Mar 2024", JOBS[2])}</div><div><h2>Education</h2><dl><div><dt>MSc Manufacturing Management</dt><dd>University of Hertfordshire, 2021 to 2022. Commendation</dd></div><div><dt>BEng Mechanical Engineering</dt><dd>Gujarat Technological University, 2015 to 2019. First Class</dd></div></dl></div></section>''')
+<section class="eng"><div><h2>Before that</h2>{short("Transcriber", "Sigma AI, London, UK", "Mar 2024 to Jun 2024", JOBS[1])}{short("Event Coordinator", "Soho House, London, UK", "May 2023 to Mar 2024", JOBS[2])}</div><div><h2>Education</h2><dl><div><dt>MSc Manufacturing Management</dt><dd>University of Hertfordshire, 2021 to 2022. Commendation</dd></div><div><dt>BEng Mechanical Engineering</dt><dd>Gujarat Technological University, 2015 to 2019. First Class</dd></div></dl></div></section>''')
 
 # ---------- skills ----------
 cols = [(p["name"], p["id"]) for p in P] + [("Sigma AI", "ink")]
@@ -143,16 +128,16 @@ page("skills", "Skills | Rushit Patel", "Rushit Patel's skills in AI testing, te
 
 # ---------- contact ----------
 page("contact", "Contact | Rushit Patel", "How to reach Rushit Patel about QA, test automation and AI testing roles.",
-     f'''<section class="intro"><h1 class="huge">I'm looking for QA, test automation and AI testing roles</h1><p class="lead">I'm based in India.</p></section><div class="ways"><a href="mailto:{MAIL}"><small>Email</small><span class="huge">{MAIL}</span></a><a href="{LI}"><small>LinkedIn</small><span class="huge">rushitmpatel</span></a><a href="{GH}"><small>GitHub</small><span class="huge">rushitpatel100-oss</span></a><a href="cv.html"><small>CV</small><span class="huge">Read or download</span></a></div><div class="go pad"><button type="button" data-copy="{MAIL}">Copy email</button></div>''', footer=False)
+     f'''<section class="intro"><h1 class="huge">I'm looking for QA, test automation and AI testing roles</h1><p class="lead">I live in Gujarat, India.</p></section><div class="ways"><a href="mailto:{MAIL}"><small>Email</small><span class="huge">{MAIL}</span></a><a href="{LI}"><small>LinkedIn</small><span class="huge">rushitmpatel</span></a><a href="{GH}"><small>GitHub</small><span class="huge">rushitpatel100-oss</span></a><a href="cv.html"><small>CV</small><span class="huge">Read or download</span></a></div><div class="go pad"><button type="button" data-copy="{MAIL}">Copy email</button></div>''', footer=False)
 
 # ---------- CV ----------
 def cvjob(t, w, d, items): return f'<article><h3>{t}<span>{d}</span></h3><p>{w}</p><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></article>'
 cvp = "".join(f'<article><h3>{p["name"]}</h3><p>{p["line"]} <i>{", ".join(p["tech"])}</i></p></article>' for p in P)
 page("cv", "CV | Rushit Patel", "The CV of Rushit Patel, AI QA engineer.",
-     f'''<div class="cvbar">{go(("Open as a PDF", "Rushit-Patel-CV.pdf"))}</div><section class="cv"><header><h1>Rushit Patel</h1><p>AI QA Engineer. India</p><p><a href="mailto:{MAIL}">{MAIL}</a>, <a href="{LI}">linkedin.com/in/rushitmpatel</a>, <a href="https://rushitpatel100-oss.github.io">rushitpatel100-oss.github.io</a></p></header>
-<h2>Experience</h2>{cvjob("AI QA Engineer", "Sigma AI, London, UK", "Jul 2024 to Oct 2026", JOBS[0])}{cvjob("Transcriber", "Sigma AI, London, UK", "Mar 2024 to Jun 2024", JOBS[1])}{cvjob("Event Coordinator", "Soho House &amp; Co, London, UK", "May 2023 to Mar 2024", JOBS[2])}
+     f'''<div class="cvbar">{go(("Open as a PDF", "Rushit-Patel-CV.pdf"))}</div><section class="cv"><header><h1>Rushit Patel</h1><p>AI QA Engineer. Gujarat, India</p><p><a href="mailto:{MAIL}">{MAIL}</a>, <a href="{LI}">linkedin.com/in/rushitmpatel</a>, <a href="https://rushitpatel100-oss.github.io">rushitpatel100-oss.github.io</a></p></header>
+<h2>Experience</h2>{cvjob("AI QA Engineer", "Sigma AI, London, UK", "Jul 2024 to Oct 2026", JOBS[0])}{cvjob("Transcriber", "Sigma AI, London, UK", "Mar 2024 to Jun 2024", JOBS[1])}{cvjob("Event Coordinator", "Soho House, London, UK", "May 2023 to Mar 2024", JOBS[2])}
 <h2>Projects</h2>{cvp}
-<h2>Skills</h2><p>LLM and RAG evaluation, prompt testing, red teaming, prompt injection, DeepEval, Ragas, Promptfoo, Playwright, Selenium, pytest, Page Object Model, REST, GraphQL, Python, JavaScript, SQL, Git, GitHub Actions (CI/CD), Docker, AWS Lambda, SQS</p>
+<h2>Skills</h2><p><b>GenAI and LLM evaluation:</b> LLM evaluation, RAG evaluation, prompt testing, golden datasets, rubrics, LLM-as-a-judge, DeepEval, Ragas, Promptfoo</p><p><b>Languages and test automation:</b> Python, JavaScript, SQL, pytest, Selenium, Playwright, Page Object Model (POM), cross-browser automation</p><p><b>Testing and quality assurance:</b> smoke, sanity, functional, regression and API testing, defect triage, release risk assessment, test isolation, service mocking</p><p><b>Systems and data:</b> REST APIs, Git, GitHub Actions, Docker, CI/CD, Jira, Power BI, Tableau, MS Excel, MS Access</p>
 <h2>Education and certificates</h2><article><h3>MSc Manufacturing Management, Commendation<span>2021 to 2022</span></h3><p>University of Hertfordshire</p></article><article><h3>BEng Mechanical Engineering, First Class<span>2015 to 2019</span></h3><p>Gujarat Technological University</p></article><p>Agentic AI Certified Foundations Associate. Google Data Analytics Professional Certificate. Lean Six Sigma Yellow Belt.</p></section>''')
 
 page("404", "Page not found | Rushit Patel", "This page does not exist.",

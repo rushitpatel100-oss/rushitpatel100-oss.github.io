@@ -4,17 +4,6 @@ LI = "https://www.linkedin.com/in/rushitmpatel"
 MAIL = "rushitpatel100@gmail.com"
 A, C, M, T = GH + "/AgentQA/blob/main/", GH + "/caseforge/blob/main/", GH + "/MemoryLab/blob/main/", GH + "/ticket-triage-ai/blob/main/"
 
-# The home page: what the AI wrote, and what is true. Wrong lines name the project that catches that kind of mistake.
-# (area on the page, the AI's line, the correction, kind of mistake, project)
-WRONG = [
- ("a", "Testing AI since 1998", "Testing AI since 2024", "It made up a date", "vericore"),
- ("b", "Lives in London", "Moved. Now in India", "It used an old fact", "memorylab"),
- ("e", "Three tests passed, so his code has no bugs", "Those tests missed 12 of 28 planted bugs", "It trusted weak tests", "caseforge"),
- ("g", "Ideal job: event manager", "QA, test automation and AI testing roles", "It was 41% sure and guessed", "ticket-triage"),
- ("h", "Email him for me", "Nothing was sent", "It said “done” and did nothing", "agentqa"),
-]
-RIGHT = [("c", "Built five AI projects", "projects.html", "See them"), ("d", "Master's degree, University of Hertfordshire", "experience.html", "See my education"), ("f", "Worked at Sigma AI", LI, "Check on LinkedIn")]
-
 # The one result shown on the home page, chosen to answer the problem beside it
 PROOF = {
  "vericore": ("24 of 24", "problems caught in short sources"),
@@ -140,5 +129,5 @@ MAP = [
  ("SQL databases", {0: "PostgreSQL", 1: "SQLite, checked before and after each run", 3: "SQLite with version history"}),
  ("Docker", {0: "Runs the whole app", 2: "Runs code you don't trust"}),
 ]
-ALSO = ["DeepEval", "Ragas", "Promptfoo", "JavaScript", "GraphQL", "Git", "AWS Lambda", "SQS"]
+ALSO = ["DeepEval", "Ragas", "Promptfoo", "pytest", "JavaScript", "Git", "Jira", "Power BI", "Tableau", "Excel", "Access"]
 SIGMA = ["Are the answers right?", "Does it work in every browser?", "Did the new version get worse?", "Can it be tricked?", "Do the parts work together?"]
